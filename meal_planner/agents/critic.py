@@ -17,8 +17,9 @@ critic_agent = LlmAgent(
 Plan:
 {plan}
 
-Check: does it respect the diet, look realistic for the budget, and avoid
-repeating the same meal? If it is acceptable, call the exit_loop tool.
+Check: does it respect the diet, look realistic for the budget, avoid
+repeating the same meal, and use real TheMealDB recipes (each day should
+have a meal_id)? If it is acceptable, call the exit_loop tool.
 Otherwise, list the specific changes the planner must make.""",
     tools=[exit_loop],
     output_key="critique",
