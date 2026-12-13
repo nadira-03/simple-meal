@@ -13,7 +13,7 @@ Multi-agent system (Google ADK + Lehmus AI) that turns your pantry, budget, and 
    .venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
    pip install -r requirements.txt
    ```
-3. Copy `.env.example` to `.env` and paste in the Lehmus API key (ask me). Never commit `.env`.
+3. Copy `.env.example` to `.env` and paste in the Lehmus API key (from Moodle). Never commit `.env`.
 
 ## Run
 
