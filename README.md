@@ -28,4 +28,4 @@ Try: `I have rice, eggs and onions. Budget 40 euros, vegetarian, 2 people.`
 
 The agents work end to end, but the recipes and prices are still made up by the model.
 
-Next: Use API for real recipes and costs?
+Next: Implement API for real recipes and costs? Build a simple app/web page.
