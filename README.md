@@ -30,6 +30,6 @@ The planner calls [TheMealDB](https://www.themealdb.com/api.php) (free test key 
 
 ## Status
 
-Agents run end to end with real recipe data from TheMealDB.
+Agents run end to end with real recipe data from TheMealDB. Local web UI: run `streamlit run app.py`, then open http://localhost:8501
 
-Next: real cost/pricing data, or a simple UI.
+Next: real cost/pricing data.

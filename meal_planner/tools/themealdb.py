@@ -11,12 +11,13 @@ import requests
 BASE_URL = "https://www.themealdb.com/api/json/v1/1"
 TIMEOUT_S = 20
 
-
 def _get(path: str, params: dict | None = None) -> dict:
-    response = requests.get(f"{BASE_URL}/{path}", params=params or {}, timeout=TIMEOUT_S)
-    response.raise_for_status()
-    return response.json()
-
+    try:
+        r = requests.get(f"{BASE_URL}/{path}", params=params or {}, timeout=TIMEOUT_S)
+        r.raise_for_status()
+        return r.json()
+    except requests.RequestException as e:
+        return {"meals": None, "error": f"TheMealDB request failed: {e}"}
 
 def _summarize_meal(meal: dict) -> dict:
     return {
@@ -24,7 +25,6 @@ def _summarize_meal(meal: dict) -> dict:
         "name": meal.get("strMeal"),
         "thumb": meal.get("strMealThumb"),
     }
-
 
 def _ingredients_from_meal(meal: dict) -> list[dict]:
     items: list[dict] = []
@@ -35,7 +35,6 @@ def _ingredients_from_meal(meal: dict) -> list[dict]:
             continue
         items.append({"ingredient": name, "measure": measure})
     return items
-
 
 def search_meals_by_ingredient(ingredient: str) -> dict:
     """Find meals that use a single main ingredient (e.g. rice, chicken, onion).
@@ -51,7 +50,6 @@ def search_meals_by_ingredient(ingredient: str) -> dict:
     meals = data.get("meals") or []
     return {"meals": [_summarize_meal(m) for m in meals[:12]]}
 
-
 def search_meals_by_category(category: str) -> dict:
     """Find meals in a TheMealDB category.
 
@@ -65,7 +63,6 @@ def search_meals_by_category(category: str) -> dict:
     data = _get("filter.php", {"c": query})
     meals = data.get("meals") or []
     return {"meals": [_summarize_meal(m) for m in meals[:12]]}
-
 
 def get_meal_recipe(meal_id: str) -> dict:
     """Fetch the full recipe for a meal id from search/filter results.
