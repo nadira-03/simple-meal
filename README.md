@@ -18,14 +18,18 @@ Multi-agent system (Google ADK + Lehmus AI) that turns your pantry, budget, and 
 ## Run
 
 ```bash
-python scripts/smoke-test.py     # should print 200
+python scripts/smoke_test.py     # should print 200
 adk run meal_planner
 ```
 
 Try: `I have rice, eggs and onions. Budget 40 euros, vegetarian, 2 people.`
 
+## Recipes
+
+The planner calls [TheMealDB](https://www.themealdb.com/api.php) (free test key `1`) to search by ingredient/category and look up full recipes. Prices are still estimated by the model.
+
 ## Status
 
-The agents work end to end, but the recipes and prices are still made up by the model.
+Agents run end to end with real recipe data from TheMealDB.
 
-Next: Implement API for real recipes and costs? Build a simple app/web page.
+Next: real cost/pricing data, or a simple UI.
